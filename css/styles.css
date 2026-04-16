@@ -1,0 +1,276 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  background-color: #f0f2f5;
+  color: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* ── Card ── */
+.todo-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow 0.2s ease;
+}
+
+.todo-card:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+.todo-card.completed {
+  opacity: 0.85;
+}
+
+/* ── Header row ── */
+.todo-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.todo-checkbox-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding-top: 3px;
+}
+
+.todo-checkbox-wrapper input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #4361ee;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.todo-checkbox-wrapper input[type="checkbox"]:focus-visible {
+  outline: 3px solid #4361ee;
+  outline-offset: 2px;
+}
+
+.todo-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1a1a2e;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.todo-card.completed .todo-title {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.todo-description {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.55;
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+/* ── Meta row (priority, status, dates) ── */
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Priority variants */
+.badge-priority-high {
+  background: #ffe0e0;
+  color: #b91c1c;
+}
+
+.badge-priority-medium {
+  background: #fff3cd;
+  color: #92400e;
+}
+
+.badge-priority-low {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Status variants */
+.badge-status-pending {
+  background: #e8eaf6;
+  color: #3949ab;
+}
+
+.badge-status-in-progress {
+  background: #fff8e1;
+  color: #e65100;
+}
+
+.badge-status-done {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* ── Date & Time Remaining ── */
+.todo-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todo-due-date {
+  font-size: 0.85rem;
+  color: #444;
+  font-weight: 500;
+}
+
+.todo-time-remaining {
+  font-size: 0.82rem;
+  color: #666;
+  font-style: italic;
+}
+
+.todo-time-remaining.overdue {
+  color: #b91c1c;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* ── Tags ── */
+.todo-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+}
+
+.todo-tag {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Actions ── */
+.todo-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.todo-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344054;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.todo-actions button:hover {
+  background: #f9fafb;
+  border-color: #98a2b3;
+}
+
+.todo-actions button:focus-visible {
+  outline: 3px solid #4361ee;
+  outline-offset: 2px;
+}
+
+.btn-delete:hover {
+  background: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+}
+
+/* ── SVG icons inside buttons ── */
+.todo-actions button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ── Visually hidden (for sr-only labels) ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .todo-card {
+    padding: 20px 16px 18px;
+    border-radius: 10px;
+  }
+
+  .todo-title {
+    font-size: 1.1rem;
+  }
+
+  .todo-actions {
+    flex-direction: column;
+  }
+
+  .todo-actions button {
+    justify-content: center;
+    width: 100%;
+  }
+}
